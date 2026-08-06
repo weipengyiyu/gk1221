@@ -1,0 +1,4 @@
+
+SRCS-y += gc2099.c
+SRCS-y += gc2099_ctrl.c
+

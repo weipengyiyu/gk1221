@@ -1,0 +1,2 @@
+SRCS-y += ov12890.c
+SRCS-y += ov12890_ctrl.c

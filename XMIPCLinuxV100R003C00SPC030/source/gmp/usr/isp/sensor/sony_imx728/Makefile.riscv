@@ -1,0 +1,4 @@
+
+SRCS-y += imx728.c
+SRCS-y += imx728_ctrl.c
+

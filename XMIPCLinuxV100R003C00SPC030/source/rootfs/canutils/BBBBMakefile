@@ -1,0 +1,91 @@
+# -------------------------------------------------------------------
+# CAN utils build for XMIPCLinux SDK
+# -------------------------------------------------------------------
+
+ROOTDIR := $(shell pwd)/../..
+BUILDDIR := $(ROOTDIR)/out/xm1221v105/rootfs_builddir/canutils-4.0.6
+INSTALLDIR := $(BUILDDIR)/.install
+
+LIBSOCKETCAN_VER := 0.0.12
+LIBSOCKETCAN_DIR := $(BUILDDIR)/libsocketcan-$(LIBSOCKETCAN_VER)
+LIBSOCKETCAN_INSTALL := $(LIBSOCKETCAN_DIR)/.install
+
+CANUTILS_DIR := $(BUILDDIR)/canutils-4.0.6
+
+CROSS_PREFIX := arm-gcc12.2.0-linux-
+CC := $(CROSS_PREFIX)gcc
+AR := $(CROSS_PREFIX)ar
+RANLIB := $(CROSS_PREFIX)ranlib
+STRIP := $(CROSS_PREFIX)strip
+
+export PKG_CONFIG_PATH := $(LIBSOCKETCAN_INSTALL)/lib/pkgconfig
+
+CFLAGS := -I$(LIBSOCKETCAN_INSTALL)/include
+LDFLAGS := -L$(LIBSOCKETCAN_INSTALL)/lib
+LIBS := -lsocketcan
+
+# -------------------------------------------------------------------
+# Targets
+# -------------------------------------------------------------------
+
+.PHONY: all clean libsocketcan canutils
+
+all: libsocketcan canutils
+
+# -------------------------------------------------------------------
+# libsocketcan
+# -------------------------------------------------------------------
+
+$(LIBSOCKETCAN_DIR)/.extracted:
+	tar -xf $(ROOTDIR)/source/rootfs/canutils/libsocketcan-$(LIBSOCKETCAN_VER).tar.bz2 \
+		-C $(BUILDDIR)
+	touch $@
+
+$(LIBSOCKETCAN_DIR)/.built: $(LIBSOCKETCAN_DIR)/.extracted
+	$(MAKE) -C $(LIBSOCKETCAN_DIR)
+	touch $@
+
+$(LIBSOCKETCAN_DIR)/.installed: $(LIBSOCKETCAN_DIR)/.built
+	$(MAKE) -C $(LIBSOCKETCAN_DIR) \
+		install prefix=$(LIBSOCKETCAN_INSTALL)
+	touch $@
+
+libsocketcan: $(LIBSOCKETCAN_DIR)/.installed
+
+# -------------------------------------------------------------------
+# canutils
+# -------------------------------------------------------------------
+
+$(CANUTILS_DIR)/.extracted:
+	tar -xf $(ROOTDIR)/source/rootfs/canutils/canutils-4.0.6.tar.bz2 \
+		-C $(BUILDDIR)
+	cp -arf $(ROOTDIR)/source/rootfs/canutils/canutils-4.0.6.patch/* \
+		$(CANUTILS_DIR)/
+	touch $@
+
+$(CANUTILS_DIR)/.configured: $(CANUTILS_DIR)/.extracted libsocketcan
+	cd $(CANUTILS_DIR) && \
+		aclocal -I /usr/share/aclocal && \
+		autoconf && \
+		automake --add-missing --copy --foreign
+	cd $(CANUTILS_DIR) && \
+		./configure \
+			--prefix=$(INSTALLDIR) \
+			--host=$(CROSS_PREFIX) \
+			CC=$(CC) \
+			CFLAGS="$(CFLAGS)" \
+			LDFLAGS="$(LDFLAGS)" \
+			LIBS="$(LIBS)"
+	touch $@
+
+$(CANUTILS_DIR)/.built: $(CANUTILS_DIR)/.configured
+	$(MAKE) -C $(CANUTILS_DIR)
+	touch $@
+
+canutils: $(CANUTILS_DIR)/.built
+
+install: canutils
+	$(MAKE) -C $(CANUTILS_DIR) install
+
+clean:
+	rm -rf $(BUILDDIR)

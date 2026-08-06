@@ -1,0 +1,4 @@
+
+SRCS-y += imx378.c
+SRCS-y += imx378_ctrl.c
+

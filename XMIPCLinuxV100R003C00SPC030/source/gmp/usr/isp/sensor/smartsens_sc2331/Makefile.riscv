@@ -1,0 +1,4 @@
+
+SRCS-y += sc2331.c
+SRCS-y += sc2331_ctrl.c
+

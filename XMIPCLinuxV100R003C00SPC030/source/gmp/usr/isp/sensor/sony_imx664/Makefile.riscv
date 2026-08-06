@@ -1,0 +1,4 @@
+
+SRCS-y += imx664.c
+SRCS-y += imx664_ctrl.c
+

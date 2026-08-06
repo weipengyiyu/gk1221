@@ -1,0 +1,12 @@
+
+config HPFAT_SUPPORT
+	bool "Support hot-plug fat file system"
+	default no
+	help
+	  Support hot-plug fat file system.
+
+config HPFAT_BUILD_TYPE
+	tristate "hot-plug fat file system build with module or build in kernel"
+	depends on HPFAT_SUPPORT
+	help
+	  hot-plug fat file system build with module choose M  or choose Y build in kernel.

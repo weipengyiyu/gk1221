@@ -1,0 +1,17 @@
+
+#SRCS-y += galaxycore_gc2053/
+#SRCS-y += omnivision_os08a20/
+#SRCS-y += omnivision_ox05b1s/
+#SRCS-y += omnivision_os04a10/
+#SRCS-y += omnivision_os04j10/
+#SRCS-y += smartsens_sc450ai/
+#SRCS-y += smartsens_sc850sl/
+#SRCS-y += sony_imx678/
+#SRCS-y += sony_imx415/
+#SRCS-y += smartsens_sc8238/
+#SRCS-y += smartsens_sc3338/
+#SRCS-y += smartsens_sc2331/
+#SRCS-y += smartsens_sc202cs/
+#SRCS-y += smartsens_sc235hai/
+#SRCS-y += smartsens_sc835hai/
+SRCS-y += omnivision_ox03f10/

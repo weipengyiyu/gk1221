@@ -1,0 +1,4 @@
+15ad8026c02ebead08e41201bb472b9e  gnn_opensource_yolov5_detect_640x640_rgb888hwc_v0101_20250519.bin
+
+
+d31e212755a78f87101f6725f68f7e61  release_note_hxt.md

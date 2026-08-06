@@ -1,0 +1,8 @@
+7        # 读flage，模式 进入哪种调试模式
+1125   # 读dcg_exp_reg1，手动输入dcg的值
+0         #读spd_exp_reg1，手动输入spd的值
+0         # 读vs_exp_reg1，手动输入vs的值
+1320   # 读dcg_max，自动 dcg的最大值 
+32       # 读vs_max，自动模式 vs的最大值
+1           # 读dcg_spd_rat，dcg和spd的曝光比例
+1          # 读spd_vs_rat， spd和vs的的曝光比例

@@ -1,0 +1,33 @@
+diff --git a/XMIPCLinuxV100R003C00SPC030/sample/ainr/sample_ainr.c b/XMIPCLinuxV100R003C00SPC030/sample/ainr/sample_ainr.c
+index 041e18131..ebe30bf95 100755
+--- a/XMIPCLinuxV100R003C00SPC030/sample/ainr/sample_ainr.c
++++ b/XMIPCLinuxV100R003C00SPC030/sample/ainr/sample_ainr.c
+@@ -630,6 +630,11 @@ static xmedia_s32 sample_ainr_single_linear(xmedia_void)
+     ai_param.vi_chn[0] = 0;
+     ai_param.vpss_pipe[0] = 1;
+     ai_param.isp_config.fps = 25; // 单路25fps
++
++    ai_param.vi_config.dev_info[2].i2c_id = 2;
++    ai_param.vi_config.dev_info[2].dev_i2c_en = XMEDIA_TRUE;
++    ai_param.vi_config.dev_info[2].sns_clk_id = 1;
++    
+     sample_ainr_single_linear_init(&ai_param, 0);
+ 
+     ret = sample_ainr_sys_prepare(&ai_param);
+diff --git a/XMIPCLinuxV100R003C00SPC030/sample/sample_base.mk b/XMIPCLinuxV100R003C00SPC030/sample/sample_base.mk
+index 539257cae..31da88ef0 100755
+--- a/XMIPCLinuxV100R003C00SPC030/sample/sample_base.mk
++++ b/XMIPCLinuxV100R003C00SPC030/sample/sample_base.mk
+@@ -41,7 +41,8 @@ SAMPLE_CFLAGS += -DACODEC_TYPE_INNER -DVQE_USE_STATIC_MODULE_REGISTER -DAAC_USE_
+ 
+ # OMNIVISION_OX03C10_MIPI_2M_30FPS_12BIT_BUILT_IN
+ # SONY_imx728_MIPI_2M_30FPS_12BIT_BUILT_IN
+-SENSOR0_TYPE := OMNIVISION_OX03C10_MIPI_2M_30FPS_12BIT_BUILT_IN
++# SENSOR0_TYPE := OMNIVISION_OX03C10_MIPI_2M_30FPS_12BIT_BUILT_IN
++SENSOR0_TYPE := SONY_imx728_MIPI_2M_30FPS_12BIT_BUILT_IN
+ SENSOR1_TYPE := OMNIVISION_OS08A20_MIPI_8M_30FPS_10BIT
+ SENSOR2_TYPE := OMNIVISION_OS08A20_MIPI_8M_30FPS_10BIT
+ SENSOR3_TYPE := SMART_SC530AI_MIPI_5M_4L_30FPS_10BIT
+diff --git a/board/jmapp/demo_ai b/board/jmapp/demo_ai
+index b618f5e4c..8aa161085 100755
+Binary files a/board/jmapp/demo_ai and b/board/jmapp/demo_ai differ

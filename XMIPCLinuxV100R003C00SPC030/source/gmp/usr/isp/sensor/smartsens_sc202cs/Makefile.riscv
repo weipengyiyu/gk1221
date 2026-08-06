@@ -1,0 +1,4 @@
+
+SRCS-y += sc202cs.c
+SRCS-y += sc202cs_ctrl.c
+

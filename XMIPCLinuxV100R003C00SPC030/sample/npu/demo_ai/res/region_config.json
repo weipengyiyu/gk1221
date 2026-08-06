@@ -1,0 +1,96 @@
+{
+    "run_type" : 0,
+    "frame_rate" : 10,
+    "process_method" : 2,
+    "loss_count" : 5,
+
+    "stay_time[0]" : 2,
+    "wandering_time[0]" : 2,
+    "stay_detection_time[0]" : 2,
+    "stay_car_time[0]" : 2,
+    "person_num[0]" : 4,
+
+    "stay_time[1]" : 2,
+    "wandering_time[1]" : 2,
+    "stay_detection_time[1]" : 2,
+    "stay_car_time[1]" : 2,
+    "person_num[1]" : 5,
+
+    "stay_time[2]" : 2,
+    "wandering_time[2]" : 2,
+    "stay_detection_time[2]" : 2,
+    "stay_car_time[2]" : 2,
+    "person_num[2]" : 6,
+
+    "rect_num" : 3,
+    "region[0]_edge_num" : 4,
+    "region[1]_edge_num" : 5,
+    "region[2]_edge_num" : 6,
+
+    "region[0]_rect_x[0]" : 4,
+    "region[0]_rect_x[1]" : 4,
+    "region[0]_rect_x[2]" : 480,
+    "region[0]_rect_x[3]" : 100,
+    "region[0]_rect_x[4]" : 0,
+    "region[0]_rect_x[5]" : 0,
+
+    "region[0]_rect_y[0]" : 110,
+    "region[0]_rect_y[1]" : 356,
+    "region[0]_rect_y[2]" : 356,
+    "region[0]_rect_y[3]" : 110,
+    "region[0]_rect_y[4]" : 0,
+    "region[0]_rect_y[5]" : 0,
+
+    "region[1]_rect_x[0]" : 500,
+    "region[1]_rect_x[1]" : 316,
+    "region[1]_rect_x[2]" : 316,
+    "region[1]_rect_x[3]" : 636,
+    "region[1]_rect_x[4]" : 636,
+    "region[1]_rect_x[5]" : 0,
+
+    "region[1]_rect_y[0]" : 110,
+    "region[1]_rect_y[1]" : 340,
+    "region[1]_rect_y[2]" : 356,
+    "region[1]_rect_y[3]" : 356,
+    "region[1]_rect_y[4]" : 110,
+    "region[1]_rect_y[5]" : 0,
+
+    "region[2]_rect_x[0]" : 330,
+    "region[2]_rect_x[1]" : 166,
+    "region[2]_rect_x[2]" : 164,
+    "region[2]_rect_x[3]" : 290,
+    "region[2]_rect_x[4]" : 410,
+    "region[2]_rect_x[5]" : 550,
+
+    "region[2]_rect_y[0]" : 60,
+    "region[2]_rect_y[1]" : 114,
+    "region[2]_rect_y[2]" : 200,
+    "region[2]_rect_y[3]" : 290,
+    "region[2]_rect_y[4]" : 286,
+    "region[2]_rect_y[5]" : 110,
+
+    "line_num" : 1,
+    "direction_vec[0]" : 1,
+    "direction_vec[1]" : 0,
+    "direction_vec[2]" : 2,
+
+    "line[0]_x[0]" : 320,
+    "line[0]_x[1]" : 320,
+    "line[0]_y[0]" : 0,
+    "line[0]_y[1]" : 300,
+
+    "line[1]_x[0]" : 320,
+    "line[1]_x[1]" : 320,
+    "line[1]_y[0]" : 0,
+    "line[1]_y[1]" : 300,
+
+    "line[2]_x[0]" : 320,
+    "line[2]_x[1]" : 320,
+    "line[2]_y[0]" : 0,
+    "line[2]_y[1]" : 300,
+
+    "line_direction_x[0]":200,
+    "line_direction_x[1]":200,
+    "line_direction_y[0]":0,
+    "line_direction_y[1]":360
+}

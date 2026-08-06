@@ -1,0 +1,4 @@
+
+SRCS-y += gc4602.c
+SRCS-y += gc4602_ctrl.c
+

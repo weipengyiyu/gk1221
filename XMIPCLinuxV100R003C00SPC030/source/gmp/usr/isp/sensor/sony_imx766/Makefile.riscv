@@ -1,0 +1,4 @@
+
+SRCS-y += imx766.c
+SRCS-y += imx766_ctrl.c
+

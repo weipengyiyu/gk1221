@@ -1,0 +1,12 @@
+# 2023-05-18 09:53:24
+# COMMITID: 96c627d
+VERSION := "gcc-12.2.0 glibc-2.37 czyong 2023-05-12 17:05:21"
+
+# binutils-2.35
+# gcc-12.2.0
+# glibc-2.37
+# gmp-6.2.1
+# isl-0.23
+# linux-4.9.37
+# mpc-1.2.0
+# mpfr-4.1.0

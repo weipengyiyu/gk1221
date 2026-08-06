@@ -1,0 +1,52 @@
+menu "Flash Config"
+
+menuconfig XMEDIA_NAND_FLASH_SUPPORT
+    bool "Nand Flash support"
+
+menu "Nand Flash device support"
+    depends on XMEDIA_NAND_FLASH_SUPPORT
+
+config XMEDIA_NAND_SUPPORT
+    bool "Nand Flash Support"
+config XMEDIA_SPI_NAND_SUPPORT
+    bool "Spi-Nand Flash Support"
+endmenu
+
+config XMEDIA_NAND_BLOCK_SIZE
+    hex "Block Size"
+    depends on XMEDIA_NAND_SUPPORT || XMEDIA_SPI_NAND_SUPPORT
+    default 0x20000
+    help
+        set Nand flash block size.
+
+config XMEDIA_NAND_PAGE_SIZE
+    string "Page Size"
+    depends on XMEDIA_NAND_SUPPORT || XMEDIA_SPI_NAND_SUPPORT
+    default 2k
+    help
+        set Nand flash page size, such as 2k, 4k, 8k.
+
+config XMEDIA_NAND_ECC_TYPE
+    string "ECC Type"
+    depends on XMEDIA_NAND_SUPPORT || XMEDIA_SPI_NAND_SUPPORT
+    default 1bit
+    help
+        set Nand flash chip ECC type, such as 1bit, 4bit, 8bit, 24bit, 40bit.
+
+menuconfig XMEDIA_SPI_SUPPORT
+    bool "SPI Flash Support"
+    default y
+    help
+
+config  XMEDIA_SPI_BLOCK_SIZE
+    string "Block Size"
+    depends on XMEDIA_SPI_SUPPORT
+    default "64k"
+    help
+      set SPI flash block size.
+
+config XMEDIA_EMMC_SUPPORT
+    bool "eMMC Flash Support"
+    default n
+
+endmenu

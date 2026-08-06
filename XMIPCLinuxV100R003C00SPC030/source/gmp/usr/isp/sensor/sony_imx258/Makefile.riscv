@@ -1,0 +1,4 @@
+
+SRCS-y += imx258.c
+SRCS-y += imx258_ctrl.c
+

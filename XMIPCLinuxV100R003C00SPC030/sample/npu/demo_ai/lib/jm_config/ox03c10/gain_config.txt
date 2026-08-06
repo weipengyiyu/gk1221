@@ -1,0 +1,11 @@
+# 增益参数配置文件（键=值，注释以#开头）
+flage = 0    # 1=读取后续参数，0=跳过后续参数
+printf_en = 0 
+f_hcg_again = 15.1
+f_hcg_dgain = 1.16
+f_spd_again = 1.1
+f_spd_dgain = 1.1
+f_lcg_again = 1.29
+f_lcg_dgain = 1.1 
+f_vs_again = 1.1
+f_vs_dgain = 2.22

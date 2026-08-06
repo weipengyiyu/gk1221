@@ -1,0 +1,12 @@
+baudrate=115200
+ethaddr=00:00:00:00:00:00
+ipaddr=192.168.1.10
+netmask=255.255.255.0
+gatewayip=192.168.1.1
+serverip=192.168.1.1
+bootcmd=xmediaapp;mmc read 0 0x40008000 0x600 0x200;mmc read 0 0x40FFFFC0 0x800 0x3000;bootm 0x40FFFFC0
+bootargs=mem=256M console=ttyAMA0,115200 no_console_suspend root=/dev/mmcblk0p5 rootfstype=ext4 rw rootwait blkdevparts=mmcblk0:512K(boot),256K(bootargs),256K(bl31),6M(kernel),32M(rootfs),-(others) earlycon=pl011,mmio32,0x12040000 mmz_allocator=xmedia mmz=anonymous,0,0x50000000,1792M fb_vram="gfbg:vram0_size:8192,vram1_size:8192"
+bootdelay=0
+stdin=serial
+stdout=serial
+stderr=serial

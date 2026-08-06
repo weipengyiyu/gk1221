@@ -1,0 +1,40 @@
+{
+    "rect_num" : 2,
+    "region[0]_edge_num" : 4,
+    "region[1]_edge_num" : 4,
+
+    "region[0]_rect_x[0]" : 10,
+    "region[0]_rect_x[1]" : 290,
+    "region[0]_rect_x[2]" : 290,
+    "region[0]_rect_x[3]" : 10,
+    "region[0]_rect_x[4]" : 0,
+    "region[0]_rect_x[5]" : 0,
+
+    "region[0]_rect_y[0]" : 50,
+    "region[0]_rect_y[1]" : 50,
+    "region[0]_rect_y[2]" : 358,
+    "region[0]_rect_y[3]" : 358,
+    "region[0]_rect_y[4]" : 0,
+    "region[0]_rect_y[5]" : 0,
+
+    "region[1]_rect_x[0]" : 320,
+    "region[1]_rect_x[1]" : 630,
+    "region[1]_rect_x[2]" : 630,
+    "region[1]_rect_x[3]" : 320,
+    "region[1]_rect_x[4]" : 0,
+    "region[1]_rect_x[5]" : 0,
+
+    "region[1]_rect_y[0]" : 50,
+    "region[1]_rect_y[1]" : 50,
+    "region[1]_rect_y[2]" : 358,
+    "region[1]_rect_y[3]" : 358,
+    "region[1]_rect_y[4]" : 0,
+    "region[1]_rect_y[5]" : 0,
+
+    "report_time": 6,
+    "off_duty_person_num[0]" : 1,
+    "off_duty_person_num[1]": 4,
+    "off_duty_person_num[2]":4,
+
+	"line_num": 0
+}

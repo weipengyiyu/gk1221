@@ -1,0 +1,51 @@
+
+stages:
+  - build
+  - deploy
+
+build_job:
+  stage: build
+  image: gk1221:latest
+  script:
+    - cd XMIPCLinuxV100R003C00SPC030
+    - cp $FLASH cfg.mk
+    - source build/env.sh
+    - make clean -j32
+    - make build -j32
+  tags:
+    - gk1221  
+
+  artifacts:
+    expire_in: 7 days
+    paths:
+      - /builds/weipeng/gk1221/board/jmapp
+      - /builds/weipeng/gk1221/XMIPCLinuxV100R003C00SPC030/out/xm1221v105/image
+
+deploy_job:
+  stage: deploy
+  tags:
+    - gk1221
+  before_script:
+    # 1. 确保容器内安装了 ssh-agent (如果是基于 Debian/Ubuntu 的镜像)
+    - 'which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )'
+    
+    # 2. 启动 ssh-agent 代理
+    - eval $(ssh-agent -s)
+    
+    # 3. 将 CI 变量中的私钥交给 ssh-agent 托管 (自动处理格式和权限)
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    
+    # 4. 创建 .ssh 目录并信任目标主机指纹
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - ssh-keyscan -H $DEPLOY_HOST >> ~/.ssh/known_hosts
+    - chmod 644 ~/.ssh/known_hosts
+    
+  script:
+    - ssh $DEPLOY_USER@$DEPLOY_HOST "rm -rf ${DEPLOY_DIR:?}/*"
+    - echo "------------------------- 开始远程部署 -------------------------"
+    # 此时 ssh-agent 已经在工作，scp 会自动调用它提供的身份认证，无需手动指定私钥路径
+    - scp -v -r /builds/weipeng/gk1221/board/jmapp/* $DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_DIR
+
+
+    

@@ -1,0 +1,11 @@
+# 增益参数配置文件（键=值，注释以#开头）
+flage =2  # 1=读取后续参数，0=跳过后续参数
+printf_en = 0 
+f_hcg_again = 15.1  # again 最大值
+f_hcg_dgain = 15.1  # dgain 最大值
+f_spd_again = 15.1 # again 最大值
+f_spd_dgain = 1.1    # dgain 最大值
+f_lcg_again = 4.1   # again 最大值
+f_lcg_dgain = 4.1   # dgain 最大值
+f_vs_again = 2.1    # again 最大值
+f_vs_dgain = 1.1    # dgain 最大值

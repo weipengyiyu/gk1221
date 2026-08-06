@@ -1,0 +1,18 @@
+# 增益参数配置文件（键=值，注释以#开头）
+flage = 2  # 0 调试流程 是直接使用后面的参数  2：自动流程
+printf_en = 1 # 打印参数
+
+f_hcg_again = 15.1
+f_hcg_dgain = 15.1
+
+f_lcg_again = 15.1
+f_lcg_dgain = 1.1 
+
+f_spd_again = 15.1
+f_spd_dgain = 1.1
+
+f_vs_again = 2.1
+f_vs_dgain = 1.1
+
+f_hcg_again_min = 7.2 # agian hcg的最小值 
+f_ration = 7.2        # 比例

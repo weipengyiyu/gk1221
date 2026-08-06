@@ -1,0 +1,19 @@
+{
+	"input" : 
+	[
+		{
+			"name" : "yang",
+			"path" : "face/child_000001.jpg"
+		},
+		
+		{
+			"name" : "child",
+			"path" : "face/child_000004.jpg"
+		},
+		{
+			"name" : "twochild",
+			"path" : "face/child_000003.jpg"
+		}
+
+	]
+}

@@ -1,0 +1,2 @@
+70d8dc2ceccc4610117c126c67094aa4  ./model/gnn_laneline_detect_640x360_rgb888hwc_v0102_20250715.bin
+90f4624661aedc0ad3c06069da9e7261  ./release_note.md

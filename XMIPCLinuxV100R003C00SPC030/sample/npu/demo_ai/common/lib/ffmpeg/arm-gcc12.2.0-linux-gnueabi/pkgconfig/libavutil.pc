@@ -1,0 +1,14 @@
+prefix=/home/tyz/work/work_jueming/3_GK1221V105_RB_C/XMIPCLinuxV100R003C00SPC030/open_source/ffmpeg/ffmpeg-5.0.1/__install
+exec_prefix=${prefix}
+libdir=/home/tyz/work/work_jueming/3_GK1221V105_RB_C/XMIPCLinuxV100R003C00SPC030/open_source/ffmpeg/ffmpeg-5.0.1/__install/lib
+includedir=/home/tyz/work/work_jueming/3_GK1221V105_RB_C/XMIPCLinuxV100R003C00SPC030/open_source/ffmpeg/ffmpeg-5.0.1/__install/include
+
+Name: libavutil
+Description: FFmpeg utility library
+Version: 57.17.100
+Requires: 
+Requires.private: 
+Conflicts:
+Libs: -L${libdir}  -lavutil 
+Libs.private: -pthread -lm -latomic
+Cflags: -I${includedir}
